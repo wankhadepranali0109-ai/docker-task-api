@@ -16,6 +16,7 @@ Each learning task builds on the previous one and is documented in the Docker an
 - Day 4: Converted the Flask image into a multi-stage build and verified the optimised image runs successfully.
 - Day 5: Created a custom Docker bridge network and connected the Flask API container to PostgreSQL using Docker DNS.
 - Day 6: Added a named Docker volume for PostgreSQL and verified task data persists after database-container recreation.
+- Day 7: Replaced manual Docker commands with Docker Compose to run the Flask API and PostgreSQL stack.
 
 ### Kubernetes
 - Day 1: Set up Minikube local cluster using Docker driver and bridge CNI.
@@ -28,6 +29,7 @@ Each learning task builds on the previous one and is documented in the Docker an
 - Flask
 - PostgreSQL
 - Docker
+- Docker Compose
 - Kubernetes
 - Minikube
 
@@ -38,6 +40,7 @@ docker-task-api/
 ├── app.py
 ├── requirements.txt
 ├── Dockerfile
+├── compose.yaml
 ├── .dockerignore
 ├── .gitignore
 ├── README.md
@@ -49,7 +52,8 @@ docker-task-api/
 │   ├── day-03-container-improvements.md
 │   ├── day-04-multi-stage-build.md
 │   ├── day-05-docker-networking.md
-│   └── day-06-docker-volumes.md
+│   ├── day-06-docker-volumes.md
+│   └── day-07-docker-compose.md
 ├── k8s/
 │   ├── deployment.yaml
 │   └── service.yaml
@@ -69,6 +73,7 @@ docker-task-api/
 - [Docker Day 4 - Multi-stage build and image optimisation](docker-notes/day-04-multi-stage-build.md)
 - [Docker Day 5 - Custom bridge networking with PostgreSQL](docker-notes/day-05-docker-networking.md)
 - [Docker Day 6 - PostgreSQL persistent storage with named volume](docker-notes/day-06-docker-volumes.md)
+- [Docker Day 7 - Run Flask and PostgreSQL with Docker Compose](docker-notes/day-07-docker-compose.md)
 
 ### Kubernetes
 
