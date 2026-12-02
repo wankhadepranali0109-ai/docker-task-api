@@ -4,22 +4,41 @@ metadata:
   name: task-api-deployment
   labels:
     app: task-api
+
 spec:
   replicas: 1
+
   selector:
     matchLabels:
       app: task-api
+
   template:
     metadata:
       labels:
         app: task-api
+
     spec:
       containers:
         - name: task-api
           image: docker-task-api:latest
           imagePullPolicy: Never
+
           ports:
             - containerPort: 5000
+
           env:
             - name: PORT
-              value: "5000"
+              valueFrom:
+                configMapKeyRef:
+                  name: task-api-config
+                  key: PORT
+
+          volumeMounts:
+            - name: task-api-config-volume
+              mountPath: /app/config
+              readOnly: true
+
+      volumes:
+        - name: task-api-config-volume
+          configMap:
+            name: task-api-config
